@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi cara de bola ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        .gif-container img {
+            width: 180px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka One', cursive;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #siBtn { background-color: #ff4757; color: white; }
+        #noBtn { background-color: #ffffff; color: #ff4757; position: relative; }
+
+        /* --- SECCIÓN DEL LOGO/CARTA --- */
+        .carta-box {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        /* Estilo para tu Logo/Imagen */
+        .logo-imagen {
+            width: 100px; /* Ajusta el tamaño de tu logo aquí */
+            height: 100px;
+            object-fit: contain;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .texto-pista {
+            font-size: 0.8rem;
+            color: #ff8fa3;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* Contenido de la carta que aparece */
+        .carta-contenido {
+            visibility: hidden;
+            width: 260px;
+            background-color: #fffdf0;
+            color: #444;
+            text-align: center;
+            border-radius: 15px;
+            padding: 20px;
+            position: absolute;
+            z-index: 100;
+            bottom: 110%; 
+            left: 50%;
+            transform: translateX(-50%) scale(0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #ffcad4;
+        }
+
+        .carta-box:hover .carta-contenido {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+            bottom: 125%;
+        }
+
+        /* Pantalla éxito */
+        #mensaje-exito {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="pantalla-pregunta">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmM2ZThjbmE5ZDM1NHAwZDJ0bG5uMnc0dG93N2Z1ZnF5cW14bWszcyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute GIF">
+        </div>
+        
+        <h1>¿Would you be my valentine? 🌹</h1>
+        
+        <div class="btn-group">
+            <button id="siBtn">¡Sí, obviamente!</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="carta-box">
+            <img src="https://i.postimg.cc/5yJ9fKzd/a1.jpg" alt="Nuestro Logo" class="logo-imagen">
+            
+            <div class="texto-pista">Pasa por aquí... ✨</div>
+            
+            <div class="carta-contenido">
+                <strong>Para mi cara de bola:</strong><br><br>
+                No te olvides nunca de que tu eres lo primero que pienso cuando despierto, que a ti te dedico mi corazón y que siempre serás con quien quiero pasar cada momento del resto de mi vida! Gracias por ser mi novia, princesa nalgona, hermosa! MI ITALY <3 <br><br>
+                ¡Te amo con todo mi corazón ❤️
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mensaje-exito">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Celebration GIF">
+        </div>
+        <h1>¡ME ENCANTAS TÚ MI AMOR! ❤️</h1>
+        <p style="font-size: 1.2rem; color: #ff4d4d; font-weight: bold;">Te veo el sábado para nuestro picnic o simplemente para dormir juntitos. Te amo.</p>
+    </div>
+
+    <script>
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const pantallaPregunta = document.getElementById('pantalla-pregunta');
+        const mensajeExito = document.getElementById('mensaje-exito');
+
+        siBtn.addEventListener('click', () => {
+            pantallaPregunta.style.display = 'none';
+            mensajeExito.style.display = 'flex';
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        });
+
+        const moverBoton = () => {
+            const nuevoX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const nuevoY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = nuevoX + 'px';
+            noBtn.style.top = nuevoY + 'px';
+        };
+
+        noBtn.addEventListener('mouseover', moverBoton);
+        noBtn.addEventListener('touchstart', moverBoton);
+    </script>
+</body>
+</html>
